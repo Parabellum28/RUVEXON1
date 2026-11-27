@@ -7,14 +7,18 @@ export function generateStaticParams() {
   return solutions.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const solution = solutions.find((item) => item.slug === params.slug);
+type SlugParams = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
+  const { slug } = await params;
+  const solution = solutions.find((item) => item.slug === slug);
   if (!solution) return { title: "Solution not found" };
   return { title: `${solution.name} — Solutions`, description: solution.description };
 }
 
-export default function SolutionDetailPage({ params }: { params: { slug: string } }) {
-  const solution = solutions.find((item) => item.slug === params.slug);
+export default async function SolutionDetailPage({ params }: SlugParams) {
+  const { slug } = await params;
+  const solution = solutions.find((item) => item.slug === slug);
   if (!solution) notFound();
 
   return <main>

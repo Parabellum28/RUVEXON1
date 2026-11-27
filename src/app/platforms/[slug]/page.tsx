@@ -9,14 +9,18 @@ export function generateStaticParams() {
   return platforms.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const platform = platforms.find((item) => item.slug === params.slug);
+type SlugParams = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
+  const { slug } = await params;
+  const platform = platforms.find((item) => item.slug === slug);
   if (!platform) return { title: "Platform not found" };
   return { title: `${platform.name} — ${platform.verb}`, description: platform.description };
 }
 
-export default function PlatformPage({ params }: { params: { slug: string } }) {
-  const platform = platforms.find((item) => item.slug === params.slug);
+export default async function PlatformPage({ params }: SlugParams) {
+  const { slug } = await params;
+  const platform = platforms.find((item) => item.slug === slug);
   if (!platform) notFound();
 
   return <main className={`platform-detail platform-detail-${platform.accent}`}>

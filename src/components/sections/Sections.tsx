@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import type { Platform, Solution } from "@/data/catalog";
 import Accordion from "@/components/ui/Accordion";
+import CardPointerGlow from "@/components/ui/CardPointerGlow";
 import { faqs, solutionFaqs } from "@/data/catalog";
 
 const icons: Record<string, LucideIcon> = {
@@ -34,14 +35,16 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: { 
 }
 
 export function SolutionCard({ solution, displayName }: { solution: Solution; displayName?: string }) {
-  return <Link href={`/solutions/${solution.slug}`} className="solution-card">
+  return <Link href={`/solutions/${solution.slug}`} className="solution-card rainbow-card">
+    <CardPointerGlow />
     <div className="card-icon"><Icon name={solution.icon} /></div><span className="card-index">0{(solution.slug.length % 8) + 1}</span>
     <h3>{displayName || solution.name}</h3><p>{solution.description}</p><span className="card-link">Explore solution <ArrowRight size={15} /></span>
   </Link>;
 }
 
 export function PlatformCard({ platform }: { platform: Platform }) {
-  return <Link href={`/platforms/${platform.slug}`} className={`platform-card platform-${platform.accent}`}>
+  return <Link href={`/platforms/${platform.slug}`} className={`platform-card platform-${platform.accent} rainbow-card`}>
+    <CardPointerGlow />
     <div className="platform-card-top"><span className="platform-symbol"><Icon name={platform.slug === "simlabs" ? "scan-eye" : platform.slug === "arc" ? "workflow" : "radio"} size={24} /></span><span className="platform-verb">{platform.verb}</span></div>
     <h3>{platform.name}</h3><p>{platform.description}</p><span className="card-link">Explore platform <ArrowRight size={15} /></span><span className="platform-attribution">BY SENTIAC<br />NEXUS LAB</span>
   </Link>;
@@ -50,7 +53,8 @@ export function PlatformCard({ platform }: { platform: Platform }) {
 export function ProductCard({ product, index, href, actionLabel }: { product: { name: string; category: string; description: string; icon: string }; index: number; href?: string; actionLabel?: string }) {
   const productHref = href ?? (product.name.includes("Robotics") ? "/platforms/simlabs" : "/contact#enquiry-form");
   const productAction = actionLabel ?? (product.name.includes("Robotics") ? "View platforms" : "Discuss a product");
-  return <article className="product-card">
+  return <article className="product-card rainbow-card">
+    <CardPointerGlow />
     <div className={`product-visual product-visual-${index % 4}`}><div className="product-visual-grid" /><div className="product-device"><Icon name={product.icon} size={39} /></div><span className="product-orbit" /><span className="product-dot" /></div>
     <div className="product-copy"><span className="eyebrow">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><Link href={productHref} className="card-link">{productAction} <ArrowRight size={15} /></Link></div>
   </article>;
@@ -70,5 +74,5 @@ export function ArchitectureDiagram({ platform }: { platform: Platform }) {
 }
 
 export function CapabilityCards({ items, icon = "cpu", showAttribution = false }: { items: string[]; icon?: string; showAttribution?: boolean }) {
-  return <div className="capability-grid">{items.map((item, index) => <article className={`capability-card${showAttribution ? " capability-card-attributed" : ""}`} key={item}><span className="capability-icon"><Icon name={index % 3 === 0 ? icon : ["activity", "workflow", "gauge"][index % 3]} /></span><span className="capability-count">0{index + 1}</span><h3>{item}</h3>{showAttribution && <span className="platform-attribution">BY SENTIAC<br />NEXUS LAB</span>}</article>)}</div>;
+  return <div className="capability-grid">{items.map((item, index) => <article className={`capability-card rainbow-card${showAttribution ? " capability-card-attributed" : ""}`} key={item}><CardPointerGlow /><span className="capability-icon"><Icon name={index % 3 === 0 ? icon : ["activity", "workflow", "gauge"][index % 3]} /></span><span className="capability-count">0{index + 1}</span><h3>{item}</h3>{showAttribution && <span className="platform-attribution">BY SENTIAC<br />NEXUS LAB</span>}</article>)}</div>;
 }
