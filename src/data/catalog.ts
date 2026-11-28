@@ -51,7 +51,7 @@ export const solutions: Solution[] = [
     name: "AI & Computer Vision",
     shortName: "Computer vision",
     eyebrow: "SEE MORE. KNOW SOONER.",
-    title: "Turn visual signals into useful decisions.",
+    title: "Tailored AI & Vision Systems that detect what the human eye misses.",
     description:
       "Apply camera-based intelligence to inspection, counting and monitoring workflows with people in control.",
     overview:
@@ -188,19 +188,6 @@ export type Product = {
   placeholder?: boolean;
 };
 
-const placeholder = (number: number, category: string): Product => ({
-  slug: `product-placeholder-${String(number).padStart(2, "0")}`,
-  name: `[Product name to be confirmed ${String(number).padStart(2, "0")}]`,
-  category,
-  description: "[Product description to be confirmed]",
-  overview: "[Verified product overview to be confirmed]",
-  capabilities: ["[Key capability to be confirmed]"],
-  technology: ["[Relevant technology to be confirmed]"],
-  applications: ["[Relevant application to be confirmed]"],
-  icon: "cpu",
-  placeholder: true,
-});
-
 export const products: Product[] = [
   ...iotProducts.map((product) => ({
     slug: product.slug,
@@ -228,22 +215,6 @@ export const products: Product[] = [
   { slug: "smart-agriculture-monitoring", name: "Smart agriculture monitoring", category: "AGRICULTURE", description: "A connected field-monitoring concept for environmental and crop data.", overview: "A connected field-monitoring concept that can bring environmental and crop data into a clearer operations view.", capabilities: ["Field data collection", "Environmental monitoring", "Crop-health analysis", "[Sensor details to be confirmed]"], technology: ["Agri IoT", "Environmental sensors", "Data visualization", "[Platform details to be confirmed]"], applications: ["Field operations", "Greenhouses", "Crop monitoring"], icon: "leaf" },
   { slug: "digital-water-meter", name: "Digital water meter", category: "WATER INFRASTRUCTURE", description: "A digital metering concept for connected water monitoring.", overview: "A digital metering concept for connected water monitoring and infrastructure visibility. Meter specifications and interfaces require confirmation.", capabilities: ["Digital water readings", "Infrastructure connectivity", "[Metering details to be confirmed]"], technology: ["Digital metering", "Telemetry", "[Protocol details to be confirmed]"], applications: ["Water utilities", "Building operations", "Distributed infrastructure"], icon: "droplets" },
   { slug: "robotics-software-platforms", name: "Robotics software platforms", category: "ROBOTICS", description: "Explore the SIMLABS, ARC and NEXUS platform concepts.", overview: "A grouping of RUVEXON platform concepts covering simulation, control and connectivity for robotics lifecycle workflows.", capabilities: ["Simulation workflows", "Robot control concepts", "Connectivity and fleet operations"], technology: ["ROS 2 ecosystem", "Simulation tools", "Robot connectivity"], applications: ["Robot prototyping", "Autonomous systems", "Robot operations"], icon: "bot" },
-  placeholder(10, "CONNECTED SYSTEMS"),
-  placeholder(11, "CONNECTED SYSTEMS"),
-  placeholder(12, "CONNECTED SYSTEMS"),
-  placeholder(13, "CONDITION MONITORING"),
-  placeholder(14, "CONDITION MONITORING"),
-  placeholder(15, "CONDITION MONITORING"),
-  placeholder(16, "MACHINE VISION"),
-  placeholder(17, "MACHINE VISION"),
-  placeholder(18, "MACHINE VISION"),
-  placeholder(19, "AGRICULTURE"),
-  placeholder(20, "AGRICULTURE"),
-  placeholder(21, "WATER INFRASTRUCTURE"),
-  placeholder(22, "WATER INFRASTRUCTURE"),
-  placeholder(23, "ROBOTICS"),
-  placeholder(24, "ROBOTICS"),
-  placeholder(25, "ENTERPRISE & PHARMA"),
 ];
 
 export const engineeringServices = [

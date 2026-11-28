@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SalesChatbot from "@/components/ui/SalesChatbot";
+import RobotCursor from "@/components/ui/RobotCursor";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -33,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={montserrat.variable}>
-      <body><a className="skip-link" href="#main-content">Skip to content</a><Header /><div id="main-content" tabIndex={-1}>{children}</div><Footer /><SalesChatbot /></body>
+      <body><a className="skip-link" href="#main-content">Skip to content</a><Header /><div id="main-content" tabIndex={-1}>{children}</div><Footer /><SalesChatbot /><RobotCursor /></body>
     </html>
   );
 }

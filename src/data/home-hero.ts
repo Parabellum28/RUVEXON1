@@ -22,8 +22,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
       "Explore robot models, virtual environments and repeatable scenarios before hardware meets the real world.",
     action: "Explore robotics platforms",
     href: "/platforms/simlabs",
-    image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=85",
+    image: "/images/robotics-hero.webp",
     imageAlt: "Engineer working with robotics equipment in a modern lab",
   },
   {
@@ -38,8 +37,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
       "Connect equipment and sensors through practical edge, telemetry and automation systems shaped around your operations.",
     action: "Explore Industrial IoT",
     href: "/solutions/industrial-iot",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    image: "/images/industrial-iot-hero.webp",
     imageAlt: "Close-up of an electronic circuit board and connected components",
   },
   {
@@ -54,23 +52,21 @@ export const homeHeroSlides: HomeHeroSlide[] = [
       "Apply camera-based intelligence to inspection, counting and monitoring workflows with people in control.",
     action: "Explore AI & computer vision",
     href: "/solutions/ai-computer-vision",
-    image:
-      "https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=1800&q=85",
+    image: "/images/ai-vision-hero.webp",
     imageAlt: "Operations screens displaying visual data and image-analysis information",
   },
   {
     id: "smart-agriculture",
     eyebrow: "SMART AGRICULTURE",
     headline: [
-      { text: "See more of" },
-      { text: " every field.", highlighted: true },
+      { text: "Monitor more" },
+      { text: " of every field in real time.", highlighted: true },
     ],
     description:
       "Bring soil sensors, environmental data and crop-health insights into one connected agriculture workflow.",
     action: "Explore smart agriculture",
     href: "/smart-agriculture",
-    image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85",
+    image: "/images/smart-agriculture-hero.webp",
     imageAlt: "Wide green agricultural fields under an open sky",
   },
   {
@@ -85,8 +81,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
       "From simulation and robotics software to architecture and integration, create a practical path from idea to operation.",
     action: "Explore engineering services",
     href: "/engineering-services",
-    image:
-      "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1800&q=85",
+    image: "/images/engineering-services-hero.webp",
     imageAlt: "Engineering team collaborating on a technical project",
   },
 ];

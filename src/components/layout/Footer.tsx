@@ -6,85 +6,61 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { products } from "@/data/catalog";
 
 type FooterLink = {
   label: string;
-  href?: string;
-  productSlug?: string;
+  href: string;
 };
 
-const groups: { title: string; links: FooterLink[] }[] = [
+const groups: { title: string; href?: string; links: FooterLink[] }[] = [
   {
     title: "Company",
     links: [
-      { label: "About RUVEXON", href: "/about" },
-      { label: "Engineering Services", href: "/engineering-services" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Insights", href: "/insights" },
+      { label: "Home", href: "/" },
+      { label: "About Us", href: "/about" },
+      { label: "Services", href: "/engineering-services" },
+      { label: "Products", href: "/products" },
+      { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Artificial Intelligence (AI) & Vision Products",
+    title: "AI & Industry 4.0",
+    href: "/ai-industry-4-0",
     links: [
-      { label: "AI Defect Detection" },
-      { label: "Cell Plate Analytics Engine" },
-      { label: "ANPR Number Plate Recognition" },
-      { label: "AI Vision Camera Counter" },
+      { label: "Image Analytics", href: "/ai-industry-4-0/image-analytics" },
+      { label: "Industry 4.0", href: "/solutions/industry-4-0" },
+      { label: "AI / ML Services", href: "/ai-industry-4-0/ai-ml-services" },
+      { label: "Custom Industry Software", href: "/ai-industry-4-0/custom-industry-software" },
+      { label: "AI Vision Camera", href: "/products/ai-vision-camera" },
+      { label: "ANPR Solutions", href: "/ai-industry-4-0/anpr-solutions" },
+      { label: "AI Defect Detection", href: "/ai-industry-4-0/ai-defect-detection" },
+      { label: "Cell Plate Analytics", href: "/ai-industry-4-0/cell-plate-analytics" },
     ],
   },
   {
-    title: "Industry 4.0 Solutions & Smart Factory Infrastructure",
+    title: "Smart Agriculture",
+    href: "/smart-agriculture",
     links: [
-      { label: "Industrial IIoT Edge Gateway", productSlug: "industrial-iiot-edge-gateway" },
-      { label: "Vibration & Temperature Sensor", productSlug: "industrial-vibration-temperature-sensor" },
-      { label: "AI Vision Inspection Camera", productSlug: "ai-vision-camera" },
+      { label: "Agriculture", href: "/smart-agriculture" },
+      { label: "AgriLens", href: "/products/agri-lens" },
+      { label: "7-in-1 Soil Sensor", href: "/products/7-in-1-soil-sensor" },
+      { label: "Motor Controller", href: "/products/smart-agricultural-motor-controller" },
+      { label: "Smart Irrigation System", href: "/products/smart-irrigation-system" },
+      { label: "Soil Moisture Sensor", href: "/products/soil-moisture-sensor" },
+      { label: "Soil NPK Sensor", href: "/products/soil-npk-sensor" },
+      { label: "Soil pH Sensor", href: "/products/soil-ph-sensor" },
     ],
   },
   {
-    title: "Agri IoT Solutions & Precision Farming Hardware",
+    title: "IoT Products",
+    href: "/iot-products",
     links: [
-      { label: "Agri Lens Optical Scanner", productSlug: "agri-lens" },
-      { label: "Soil Moisture Sensor", productSlug: "soil-moisture-sensor" },
-      { label: "7-in-1 Soil Sensor Device", productSlug: "7-in-1-soil-sensor" },
-      { label: "Soil Conductivity Sensor" },
-      { label: "Soil Temperature & Humidity Device" },
-      { label: "Soil pH Device", productSlug: "soil-ph-sensor" },
-      { label: "Soil NPK Sensor", productSlug: "soil-npk-sensor" },
-      { label: "Agricultural IoT Gateway", productSlug: "agricultural-iot-gateway" },
-      { label: "Gate Valve Actuator" },
-      { label: "Smart Motor Controller", productSlug: "smart-agricultural-motor-controller" },
-      { label: "Smart Irrigation System", productSlug: "smart-irrigation-system" },
-    ],
-  },
-  {
-    title: "Environmental & Smart Facility IoT Solutions",
-    links: [
-      { label: "Automatic Weather Station", productSlug: "automatic-weather-station" },
-      { label: "Deep Freezer IoT Device", productSlug: "deep-freezer-iot" },
-      { label: "Lux Light Meter" },
-      { label: "Relative Humidity Meter" },
-    ],
-  },
-  {
-    title: "Water Meter Solutions & Digital Flow Systems",
-    links: [
-      { label: "Smart Water Meter Solution", productSlug: "digital-water-meter" },
-      { label: "Smart Water I/O Modules" },
-      { label: "Smart Watering System" },
-    ],
-  },
-  {
-    title: "Enterprise Procurement Solutions",
-    links: [
-      { label: "Astraa Procurement System" },
-    ],
-  },
-  {
-    title: "Pharma IT Solutions & R&D Laboratory Software",
-    links: [
-      { label: "Chem Reg Software" },
-      { label: "Chem Invent Application" },
+      { label: "Agricultural IoT Gateway", href: "/products/agricultural-iot-gateway" },
+      { label: "Automatic Weather Station", href: "/products/automatic-weather-station" },
+      { label: "Deep Freezer IoT", href: "/products/deep-freezer-iot" },
+      { label: "Industrial IIoT Gateway", href: "/products/industrial-iiot-edge-gateway" },
+      { label: "Vibration Sensor", href: "/products/industrial-vibration-temperature-sensor" },
     ],
   },
 ];
@@ -133,17 +109,10 @@ export default function Footer() {
         <div className="footer-navigation">
           {groups.map((group) => (
             <nav className="footer-column" key={group.title} aria-label={group.title}>
-              <h2>{group.title}</h2>
-              {group.links.map((item) => {
-                const product = item.productSlug
-                  ? products.find(({ slug }) => slug === item.productSlug)
-                  : undefined;
-                const href = item.href ?? (product && !product.placeholder ? `/products/${product.slug}` : undefined);
-
-                return href
-                  ? <Link key={item.label} href={href}>{item.label}</Link>
-                  : <span className="footer-product-unavailable" key={item.label}>{item.label}</span>;
-              })}
+              <h2>{group.href ? <Link href={group.href}>{group.title}</Link> : group.title}</h2>
+              {group.links.map((item) => (
+                <Link key={item.label} href={item.href}>{item.label}</Link>
+              ))}
             </nav>
           ))}
         </div>

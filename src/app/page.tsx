@@ -53,8 +53,8 @@ export default function Home() {
           <p>One engineering team for connected hardware, intelligent software and practical industrial workflows.</p>
         </div>
         <div className="leadership-grid">
-          <Reveal><article className="leadership-card"><div className="leadership-icon"><Award aria-hidden="true" size={24} /></div><span className="leadership-index">01</span><h3>Years of Technology Excellence</h3><p>Experience-led engineering across robotics, automation, sensing and artificial intelligence.</p></article></Reveal>
-          <Reveal delay={0.08}><article className="leadership-card"><div className="leadership-icon"><Boxes aria-hidden="true" size={24} /></div><span className="leadership-index">02</span><h3>Successful Deployments</h3><p>From concept and simulation through system integration and connected operations.</p></article></Reveal>
+          <Reveal><article className="leadership-card"><div className="leadership-icon"><Award aria-hidden="true" size={24} /></div><span className="leadership-index">01</span><h3>5+ Years of Technology Excellence</h3><p>Experience-led engineering across robotics, automation, sensing and artificial intelligence.</p></article></Reveal>
+          <Reveal delay={0.08}><article className="leadership-card"><div className="leadership-icon"><Boxes aria-hidden="true" size={24} /></div><span className="leadership-index">02</span><h3>15+ Successful Deployments</h3><p>From concept and simulation through system integration and connected operations.</p></article></Reveal>
           <Reveal delay={0.16}><article className="leadership-card"><div className="leadership-icon"><Cpu aria-hidden="true" size={24} /></div><span className="leadership-index">03</span><h3>Hardware + Software + AI</h3><p>A unified approach spanning physical systems, digital platforms and intelligent workflows.</p></article></Reveal>
         </div>
       </div>

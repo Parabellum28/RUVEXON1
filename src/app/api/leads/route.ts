@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
+import { isEmailConfigured, sendEmail } from "@/lib/email";
 import { leadFormSchema, type ValidatedLead } from "@/lib/lead-schema";
 import { checkLeadRateLimit } from "@/lib/lead-rate-limit";
 
@@ -104,27 +104,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "This request could not be accepted." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
   const recipient = process.env.LEAD_NOTIFICATION_EMAIL;
-  const sender = process.env.LEAD_EMAIL_FROM;
-  if (!apiKey || !recipient || !sender) {
+  if (!isEmailConfigured() || !recipient) {
     return NextResponse.json({ error: "Enquiry delivery is not configured. Please try again later." }, { status: 503 });
   }
 
   const timestamp = new Date().toISOString();
   const email = renderLeadEmail(parsed.data, timestamp);
-  const resend = new Resend(apiKey);
   try {
-    const result = await resend.emails.send({
-      from: sender,
+    await sendEmail({
       to: recipient,
       replyTo: parsed.data.email,
       subject: `New RUVEXON enquiry: ${parsed.data.interest}`,
       ...email,
     });
-    if (result.error || !result.data?.id) {
-      return NextResponse.json({ error: "We could not send your enquiry. Please try again later." }, { status: 502 });
-    }
   } catch {
     return NextResponse.json({ error: "We could not send your enquiry. Please try again later." }, { status: 502 });
   }

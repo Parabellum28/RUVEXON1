@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { Resend } from "resend";
+import { isEmailConfigured, sendEmail } from "@/lib/email";
 import { leadIdentitySchema } from "@/lib/lead-schema";
 import { checkLeadRateLimit } from "@/lib/lead-rate-limit";
 import { getCareerProgram } from "@/data/careers";
@@ -239,10 +239,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "The resume contents do not match a supported PDF, DOC or DOCX file." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const sender = process.env.LEAD_EMAIL_FROM;
   const recipient = process.env.CAREERS_EMAIL;
-  if (!apiKey || !sender || !recipient) {
+  if (!isEmailConfigured() || !recipient) {
     return NextResponse.json({ error: "Application delivery is not configured yet. Please try again later." }, { status: 503 });
   }
 
@@ -258,11 +256,8 @@ export async function POST(request: Request) {
   ];
   const html = `<div style="font-family:Arial,sans-serif;color:#17243a;max-width:680px"><h1 style="color:#101b2d">New Internship Application</h1><table style="border-collapse:collapse;width:100%">${fields.map(([label, value]) => `<tr><th align="left" style="padding:10px;border-bottom:1px solid #e4eaf2;vertical-align:top">${escapeHtml(label)}</th><td style="padding:10px;border-bottom:1px solid #e4eaf2;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`).join("")}</table></div>`;
   const text = fields.map(([label, value]) => `${label}: ${value}`).join("\n\n");
-  const resend = new Resend(apiKey);
-
   try {
-    const result = await resend.emails.send({
-      from: sender,
+    await sendEmail({
       to: recipient,
       replyTo: identity.data.email,
       subject: `New Internship Application – ${program.title}`,
@@ -274,9 +269,6 @@ export async function POST(request: Request) {
         contentType: getResumeMimeType(extension),
       }],
     });
-    if (result.error || !result.data?.id) {
-      return NextResponse.json({ error: "We could not deliver your application. Please try again later." }, { status: 502 });
-    }
   } catch {
     return NextResponse.json({ error: "We could not deliver your application. Please try again later." }, { status: 502 });
   }

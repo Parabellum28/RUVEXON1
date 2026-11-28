@@ -7,6 +7,7 @@ import {
 import type { Platform, Solution } from "@/data/catalog";
 import Accordion from "@/components/ui/Accordion";
 import CardPointerGlow from "@/components/ui/CardPointerGlow";
+import ProductCardImage from "@/components/ui/ProductCardImage";
 import { faqs, solutionFaqs } from "@/data/catalog";
 
 const icons: Record<string, LucideIcon> = {
@@ -43,20 +44,37 @@ export function SolutionCard({ solution, displayName }: { solution: Solution; di
   </Link>;
 }
 
+const platformCardImages: Record<string, string> = {
+  simlabs: "/images/simlabs-card.webp",
+  arc: "/images/arc-card.webp",
+  nexus: "/images/nexus-card.webp",
+};
+
 export function PlatformCard({ platform }: { platform: Platform }) {
+  const cardImage = platformCardImages[platform.slug];
   return <Link href={`/platforms/${platform.slug}`} className={`platform-card platform-${platform.accent} rainbow-card`}>
+    {cardImage && <span className="platform-card-media" style={{ backgroundImage: `url(${cardImage})` }} aria-hidden="true" />}
     <CardPointerGlow />
     <div className="platform-card-top"><span className="platform-symbol"><Icon name={platform.slug === "simlabs" ? "scan-eye" : platform.slug === "arc" ? "workflow" : "radio"} size={24} /></span><span className="platform-verb">{platform.verb}</span></div>
-    <h3>{platform.name}</h3><p>{platform.description}</p><span className="card-link">Explore platform <ArrowRight size={15} /></span><span className="platform-attribution">BY SENTIAC<br />NEXUS LAB</span>
+    <h3>{platform.name}</h3><p>{platform.description}</p><span className="card-link">Explore platform <ArrowRight size={15} /></span><span className="platform-attribution">BY SENTIAC<br />LAB</span>
   </Link>;
 }
 
-export function ProductCard({ product, index, href, actionLabel }: { product: { slug?: string; name: string; category: string; description: string; icon: string }; index: number; href?: string; actionLabel?: string }) {
+export function ProductCard({ product, index, href, actionLabel, image }: { product: { slug?: string; name: string; category: string; description: string; icon: string }; index: number; href?: string; actionLabel?: string; image?: string }) {
   const productHref = href ?? (product.slug ? `/products/${product.slug}` : "/contact#enquiry-form");
   const productAction = actionLabel ?? "View product";
+  const productImage = image ?? (product.slug ? `/images/products/${product.slug}.webp` : undefined);
   return <article className="product-card rainbow-card">
     <CardPointerGlow />
-    <div className={`product-visual product-visual-${index % 4}`}><div className="product-visual-grid" /><div className="product-device"><Icon name={product.icon} size={39} /></div><span className="product-orbit" /><span className="product-dot" /></div>
+    <div className={`product-visual${productImage ? " product-visual-image" : ` product-visual-${index % 4}`}`}>
+      {productImage ? (
+        <ProductCardImage src={productImage} alt={product.name} />
+      ) : (
+        <>
+          <div className="product-visual-grid" /><div className="product-device"><Icon name={product.icon} size={39} /></div><span className="product-orbit" /><span className="product-dot" />
+        </>
+      )}
+    </div>
     <div className="product-copy"><span className="eyebrow">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><Link href={productHref} className="card-link">{productAction} <ArrowRight size={15} /></Link></div>
   </article>;
 }
@@ -75,5 +93,5 @@ export function ArchitectureDiagram({ platform }: { platform: Platform }) {
 }
 
 export function CapabilityCards({ items, icon = "cpu", showAttribution = false }: { items: string[]; icon?: string; showAttribution?: boolean }) {
-  return <div className="capability-grid">{items.map((item, index) => <article className={`capability-card rainbow-card${showAttribution ? " capability-card-attributed" : ""}`} key={item}><CardPointerGlow /><span className="capability-icon"><Icon name={index % 3 === 0 ? icon : ["activity", "workflow", "gauge"][index % 3]} /></span><span className="capability-count">0{index + 1}</span><h3>{item}</h3>{showAttribution && <span className="platform-attribution">BY SENTIAC<br />NEXUS LAB</span>}</article>)}</div>;
+  return <div className="capability-grid">{items.map((item, index) => <article className={`capability-card rainbow-card${showAttribution ? " capability-card-attributed" : ""}`} key={item}><CardPointerGlow /><span className="capability-icon"><Icon name={index % 3 === 0 ? icon : ["activity", "workflow", "gauge"][index % 3]} /></span><span className="capability-count">0{index + 1}</span><h3>{item}</h3>{showAttribution && <span className="platform-attribution">BY SENTIAC<br />LAB</span>}</article>)}</div>;
 }
