@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { engineeringServices, platforms, products, productsDescription } from "@/data/catalog";
-import { Icon, PlatformCard, SectionHeading } from "@/components/sections/Sections";
-import CardPointerGlow from "@/components/ui/CardPointerGlow";
+import { ArrowRight, Award, Boxes, Cpu } from "lucide-react";
+import { platforms, products, productsDescription } from "@/data/catalog";
+import { PlatformCard, SectionHeading } from "@/components/sections/Sections";
 import HomeHeroCarousel from "@/components/sections/HomeHeroCarousel";
 import HomeProductsShowcase from "@/components/sections/HomeProductsShowcase";
 import HomeServicesCarousel from "@/components/sections/HomeServicesCarousel";
@@ -18,21 +17,6 @@ const featuredProductNames = new Set([
   "Digital water meter",
   "Robotics software platforms",
 ]);
-const serviceIcons: Record<string, string> = {
-  simulation: "scan-eye",
-  robotics: "workflow",
-  integration: "layers-3",
-};
-const serviceStages: Record<string, string> = {
-  simulation: "SIMULATE",
-  robotics: "DEVELOP",
-  integration: "INTEGRATE",
-};
-const serviceTitles: Record<string, string> = {
-  simulation: "Simulation & Digital Twins",
-  robotics: "ROS 2 & Robotics",
-  integration: "Architecture & Integration",
-};
 export default function Home() {
   const featuredProducts = products.filter((product) => featuredProductNames.has(product.name));
 
@@ -61,10 +45,18 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="section services-preview" aria-label="Engineering services">
-      <div className="container service-layout">
-        <div className="service-copy"><span className="eyebrow">ENGINEERING SERVICES</span><h2>From the first model to the connected system.</h2><p>Collaborative engineering support for the decisions, software and integration behind intelligent systems.</p><Link href="/engineering-services" className="button button-primary">Explore engineering services <ArrowRight size={16} /></Link></div>
-        <div className="service-cards">{engineeringServices.map((service) => <Link href={`/engineering-services#${service.id}`} className="service-card rainbow-card" key={service.id}><CardPointerGlow /><span className="service-number">{service.number} / {serviceStages[service.id]}</span><div className="service-icon"><Icon name={serviceIcons[service.id]} /></div><h3>{serviceTitles[service.id]}</h3><p>{service.description}</p><ArrowUpRight size={17} /></Link>)}</div>
+    <section className="section leadership-section" aria-labelledby="leadership-heading">
+      <div className="container">
+        <div className="leadership-heading">
+          <span className="eyebrow">WHY RUVEXON</span>
+          <h2 id="leadership-heading">Why Industry Leaders Choose RUVEXON</h2>
+          <p>One engineering team for connected hardware, intelligent software and practical industrial workflows.</p>
+        </div>
+        <div className="leadership-grid">
+          <Reveal><article className="leadership-card"><div className="leadership-icon"><Award aria-hidden="true" size={24} /></div><span className="leadership-index">01</span><h3>Years of Technology Excellence</h3><p>Experience-led engineering across robotics, automation, sensing and artificial intelligence.</p></article></Reveal>
+          <Reveal delay={0.08}><article className="leadership-card"><div className="leadership-icon"><Boxes aria-hidden="true" size={24} /></div><span className="leadership-index">02</span><h3>Successful Deployments</h3><p>From concept and simulation through system integration and connected operations.</p></article></Reveal>
+          <Reveal delay={0.16}><article className="leadership-card"><div className="leadership-icon"><Cpu aria-hidden="true" size={24} /></div><span className="leadership-index">03</span><h3>Hardware + Software + AI</h3><p>A unified approach spanning physical systems, digital platforms and intelligent workflows.</p></article></Reveal>
+        </div>
       </div>
     </section>
 

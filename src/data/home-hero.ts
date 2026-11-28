@@ -68,7 +68,7 @@ export const homeHeroSlides: HomeHeroSlide[] = [
     description:
       "Bring soil sensors, environmental data and crop-health insights into one connected agriculture workflow.",
     action: "Explore smart agriculture",
-    href: "/solutions/smart-agriculture",
+    href: "/smart-agriculture",
     image:
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85",
     imageAlt: "Wide green agricultural fields under an open sky",

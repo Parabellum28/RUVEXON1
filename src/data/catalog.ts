@@ -1,3 +1,6 @@
+import { smartAgricultureProducts } from "@/data/smart-agriculture";
+import { iotProducts } from "@/data/iot-products";
+
 export type Solution = {
   slug: string;
   name: string;
@@ -60,17 +63,17 @@ export const solutions: Solution[] = [
   },
   {
     slug: "smart-agriculture",
-    name: "Smart Agriculture",
+    name: "Smart Agriculture & Precision Farming",
     shortName: "Smart agriculture",
     eyebrow: "PRECISION IN THE FIELD",
-    title: "Give growers a better view of changing conditions.",
+    title: "Smart Agriculture & Precision Farming Solutions",
     description:
-      "Bring field sensors, environmental data and crop-health insights into one connected agriculture workflow.",
+      "Connect soil observations, climate context and field equipment in practical workflows for more informed agricultural operations.",
     overview:
-      "Smart agriculture uses connected sensors and timely data to support more informed field decisions. Systems can monitor soil moisture, NPK, temperature and crop-health indicators.",
-    capabilities: ["Soil moisture monitoring", "NPK sensing", "Temperature monitoring", "Agri IoT connectivity", "Crop-health analysis", "Field data visualization"],
-    technology: ["Soil sensors", "Wireless telemetry", "Edge gateways", "Environmental monitoring", "Image analytics", "Data dashboards"],
-    applications: ["Precision agriculture", "Greenhouses", "Irrigation planning", "Crop monitoring", "Farm operations"],
+      "Precision agriculture brings field observations and equipment status together so growers can review changing conditions with more context. A suitable system depends on crop, soil, connectivity, power and existing equipment.",
+    capabilities: ["Agriculture Automation", "Smart Crop Monitoring", "Intelligent Irrigation", "Climate-Smart Farming", "Nutrient Management", "Remote Monitoring & Control"],
+    technology: ["Soil sensors", "Weather monitoring", "RS485 Modbus", "LoRaWAN", "MQTT", "Field dashboards"],
+    applications: ["Open-field crop monitoring", "Greenhouses", "Irrigation planning", "Plantations and horticulture", "Soil and nutrient observation", "Distributed farm equipment"],
     icon: "sprout",
   },
   {
@@ -172,16 +175,75 @@ export const platforms: Platform[] = [
   },
 ];
 
-export const products = [
-  { name: "Industrial IoT gateway", category: "CONNECTED SYSTEMS", description: "An illustrative gateway concept for connecting industrial equipment and telemetry.", icon: "router" },
-  { name: "Industrial vibration sensor", category: "CONDITION MONITORING", description: "A sensor concept for gathering vibration signals from industrial assets.", icon: "activity" },
-  { name: "Temperature monitoring sensor", category: "ENVIRONMENTAL SENSING", description: "A connected temperature-monitoring concept for facilities and equipment.", icon: "thermometer" },
-  { name: "AI vision camera", category: "MACHINE VISION", description: "A camera-based vision concept for inspection and image analytics workflows.", icon: "scan-eye" },
-  { name: "Soil moisture sensor", category: "AGRICULTURE", description: "A field-sensing concept for soil moisture monitoring.", icon: "sprout" },
-  { name: "NPK sensor", category: "AGRICULTURE", description: "A sensor concept for connected soil nutrient monitoring.", icon: "flask-conical" },
-  { name: "Smart agriculture monitoring", category: "AGRICULTURE", description: "A connected field-monitoring concept for environmental and crop data.", icon: "leaf" },
-  { name: "Digital water meter", category: "WATER INFRASTRUCTURE", description: "A digital metering concept for connected water monitoring.", icon: "droplets" },
-  { name: "Robotics software platforms", category: "ROBOTICS", description: "Explore the SIMLABS, ARC and NEXUS platform concepts.", icon: "bot" },
+export type Product = {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  overview: string;
+  capabilities: string[];
+  technology: string[];
+  applications: string[];
+  icon: string;
+  placeholder?: boolean;
+};
+
+const placeholder = (number: number, category: string): Product => ({
+  slug: `product-placeholder-${String(number).padStart(2, "0")}`,
+  name: `[Product name to be confirmed ${String(number).padStart(2, "0")}]`,
+  category,
+  description: "[Product description to be confirmed]",
+  overview: "[Verified product overview to be confirmed]",
+  capabilities: ["[Key capability to be confirmed]"],
+  technology: ["[Relevant technology to be confirmed]"],
+  applications: ["[Relevant application to be confirmed]"],
+  icon: "cpu",
+  placeholder: true,
+});
+
+export const products: Product[] = [
+  ...iotProducts.map((product) => ({
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    description: product.description,
+    overview: product.overview.join(" "),
+    capabilities: product.capabilities.map((capability) => capability.title),
+    technology: product.technologies,
+    applications: product.applications,
+    icon: product.icon,
+  })),
+  { slug: "ai-vision-camera", name: "AI vision camera", category: "MACHINE VISION", description: "A camera-based vision concept for inspection and image analytics workflows.", overview: "A camera-based concept for visual inspection and image analytics, shaped around image capture, model workflows and human review.", capabilities: ["Visual inspection", "Image analytics", "Edge vision integration", "[Model details to be confirmed]"], technology: ["Industrial cameras", "Computer vision", "Edge AI", "[Integration details to be confirmed]"], applications: ["Quality inspection", "Production lines", "Visual monitoring"], icon: "scan-eye" },
+  ...smartAgricultureProducts.map((product) => ({
+    slug: product.slug,
+    name: product.name,
+    category: product.category,
+    description: product.description,
+    overview: product.overview.join(" "),
+    capabilities: product.capabilities.map((capability) => capability.title),
+    technology: product.specifications?.map((specification) => specification.label) ?? product.capabilities.map((capability) => capability.title),
+    applications: product.applications,
+    icon: product.icon,
+  })),
+  { slug: "smart-agriculture-monitoring", name: "Smart agriculture monitoring", category: "AGRICULTURE", description: "A connected field-monitoring concept for environmental and crop data.", overview: "A connected field-monitoring concept that can bring environmental and crop data into a clearer operations view.", capabilities: ["Field data collection", "Environmental monitoring", "Crop-health analysis", "[Sensor details to be confirmed]"], technology: ["Agri IoT", "Environmental sensors", "Data visualization", "[Platform details to be confirmed]"], applications: ["Field operations", "Greenhouses", "Crop monitoring"], icon: "leaf" },
+  { slug: "digital-water-meter", name: "Digital water meter", category: "WATER INFRASTRUCTURE", description: "A digital metering concept for connected water monitoring.", overview: "A digital metering concept for connected water monitoring and infrastructure visibility. Meter specifications and interfaces require confirmation.", capabilities: ["Digital water readings", "Infrastructure connectivity", "[Metering details to be confirmed]"], technology: ["Digital metering", "Telemetry", "[Protocol details to be confirmed]"], applications: ["Water utilities", "Building operations", "Distributed infrastructure"], icon: "droplets" },
+  { slug: "robotics-software-platforms", name: "Robotics software platforms", category: "ROBOTICS", description: "Explore the SIMLABS, ARC and NEXUS platform concepts.", overview: "A grouping of RUVEXON platform concepts covering simulation, control and connectivity for robotics lifecycle workflows.", capabilities: ["Simulation workflows", "Robot control concepts", "Connectivity and fleet operations"], technology: ["ROS 2 ecosystem", "Simulation tools", "Robot connectivity"], applications: ["Robot prototyping", "Autonomous systems", "Robot operations"], icon: "bot" },
+  placeholder(10, "CONNECTED SYSTEMS"),
+  placeholder(11, "CONNECTED SYSTEMS"),
+  placeholder(12, "CONNECTED SYSTEMS"),
+  placeholder(13, "CONDITION MONITORING"),
+  placeholder(14, "CONDITION MONITORING"),
+  placeholder(15, "CONDITION MONITORING"),
+  placeholder(16, "MACHINE VISION"),
+  placeholder(17, "MACHINE VISION"),
+  placeholder(18, "MACHINE VISION"),
+  placeholder(19, "AGRICULTURE"),
+  placeholder(20, "AGRICULTURE"),
+  placeholder(21, "WATER INFRASTRUCTURE"),
+  placeholder(22, "WATER INFRASTRUCTURE"),
+  placeholder(23, "ROBOTICS"),
+  placeholder(24, "ROBOTICS"),
+  placeholder(25, "ENTERPRISE & PHARMA"),
 ];
 
 export const engineeringServices = [

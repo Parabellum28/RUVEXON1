@@ -1,53 +1,93 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
-  Building2,
   Mail,
   MapPin,
   Phone,
 } from "lucide-react";
+import { products } from "@/data/catalog";
 
-const groups = [
+type FooterLink = {
+  label: string;
+  href?: string;
+  productSlug?: string;
+};
+
+const groups: { title: string; links: FooterLink[] }[] = [
   {
-    className: "footer-company",
     title: "Company",
     links: [
-      ["About RUVEXON", "/about"],
-      ["Engineering Services", "/engineering-services"],
-      ["Case Studies", "/case-studies"],
-      ["Insights", "/insights"],
+      { label: "About RUVEXON", href: "/about" },
+      { label: "Engineering Services", href: "/engineering-services" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Insights", href: "/insights" },
     ],
   },
   {
-    className: "footer-ai-industry",
-    title: "AI & Industry 4.0",
+    title: "Artificial Intelligence (AI) & Vision Products",
     links: [
-      ["Industry 4.0 & Smart Factory", "/solutions/industry-4-0"],
-      ["AI & Computer Vision", "/solutions/ai-computer-vision"],
-      ["AI/ML Automation", "/solutions/ai-automation"],
-      ["Enterprise & Pharma IT", "/solutions/enterprise-pharma-it"],
-      ["Robotics & Digital Twins", "/platforms/simlabs"],
+      { label: "AI Defect Detection" },
+      { label: "Cell Plate Analytics Engine" },
+      { label: "ANPR Number Plate Recognition" },
+      { label: "AI Vision Camera Counter" },
     ],
   },
   {
-    className: "footer-agriculture",
-    title: "Smart Agriculture",
+    title: "Industry 4.0 Solutions & Smart Factory Infrastructure",
     links: [
-      ["Smart Agriculture", "/solutions/smart-agriculture"],
-      ["Water Management", "/solutions/water-management"],
-      ["Industries", "/industries"],
+      { label: "Industrial IIoT Edge Gateway", productSlug: "industrial-iiot-edge-gateway" },
+      { label: "Vibration & Temperature Sensor", productSlug: "industrial-vibration-temperature-sensor" },
+      { label: "AI Vision Inspection Camera", productSlug: "ai-vision-camera" },
     ],
   },
   {
-    className: "footer-products",
-    title: "IoT Products",
+    title: "Agri IoT Solutions & Precision Farming Hardware",
     links: [
-      ["Product Catalogue", "/products"],
-      ["Industrial IoT & Edge Computing", "/solutions/industrial-iot"],
-      ["Robotics Platforms", "/platforms/simlabs"],
+      { label: "Agri Lens Optical Scanner", productSlug: "agri-lens" },
+      { label: "Soil Moisture Sensor", productSlug: "soil-moisture-sensor" },
+      { label: "7-in-1 Soil Sensor Device", productSlug: "7-in-1-soil-sensor" },
+      { label: "Soil Conductivity Sensor" },
+      { label: "Soil Temperature & Humidity Device" },
+      { label: "Soil pH Device", productSlug: "soil-ph-sensor" },
+      { label: "Soil NPK Sensor", productSlug: "soil-npk-sensor" },
+      { label: "Agricultural IoT Gateway", productSlug: "agricultural-iot-gateway" },
+      { label: "Gate Valve Actuator" },
+      { label: "Smart Motor Controller", productSlug: "smart-agricultural-motor-controller" },
+      { label: "Smart Irrigation System", productSlug: "smart-irrigation-system" },
     ],
   },
-] as const;
+  {
+    title: "Environmental & Smart Facility IoT Solutions",
+    links: [
+      { label: "Automatic Weather Station", productSlug: "automatic-weather-station" },
+      { label: "Deep Freezer IoT Device", productSlug: "deep-freezer-iot" },
+      { label: "Lux Light Meter" },
+      { label: "Relative Humidity Meter" },
+    ],
+  },
+  {
+    title: "Water Meter Solutions & Digital Flow Systems",
+    links: [
+      { label: "Smart Water Meter Solution", productSlug: "digital-water-meter" },
+      { label: "Smart Water I/O Modules" },
+      { label: "Smart Watering System" },
+    ],
+  },
+  {
+    title: "Enterprise Procurement Solutions",
+    links: [
+      { label: "Astraa Procurement System" },
+    ],
+  },
+  {
+    title: "Pharma IT Solutions & R&D Laboratory Software",
+    links: [
+      { label: "Chem Reg Software" },
+      { label: "Chem Invent Application" },
+    ],
+  },
+];
 
 const socialProfiles = [
   { label: "Instagram", type: "instagram" },
@@ -71,51 +111,53 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-footer" aria-label="RUVEXON home">
-            <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span className="brand-word">RUVEXON<span className="brand-period">.</span><small>ENGINEERING INTELLIGENCE</small></span>
+            <Image src="/images/ruvexon-footer-logo.svg" alt="" width={1586} height={493} className="brand-logo" />
           </Link>
           <p className="footer-tagline">Engineering Intelligence. Powering Autonomy.</p>
           <p className="footer-description">Engineering intelligence for connected, autonomous and more responsive systems.</p>
-          <div className="footer-socials" role="group" aria-label="Social profiles to be confirmed">
+          <div className="footer-socials" role="group" aria-label="Social profiles">
             {socialProfiles.map(({ label, type }) => (
-              <span className="footer-social-placeholder" key={label} role="img" aria-label={`${label} profile to be confirmed`} title={`${label} profile to be confirmed`}>
+              <span className="footer-social-icon" key={label} role="img" aria-label={label} title={label}>
                 <SocialGlyph type={type} />
               </span>
             ))}
           </div>
-          <p className="footer-placeholder-note">[Social profile links to be confirmed]</p>
           <div className="footer-location">
             <MapPin size={18} aria-hidden="true" />
             <div>
               <span className="footer-info-label">Location</span>
-              <span className="footer-placeholder">[Office location to be confirmed]</span>
             </div>
           </div>
         </div>
 
-        {groups.map((group) => (
-          <nav className={`footer-column ${group.className}`} key={group.title} aria-label={group.title}>
-            <h2>{group.title}</h2>
-            {group.links.map(([label, href]) => (
-              <Link key={href} href={href}>{label}</Link>
-            ))}
-          </nav>
-        ))}
+        <div className="footer-navigation">
+          {groups.map((group) => (
+            <nav className="footer-column" key={group.title} aria-label={group.title}>
+              <h2>{group.title}</h2>
+              {group.links.map((item) => {
+                const product = item.productSlug
+                  ? products.find(({ slug }) => slug === item.productSlug)
+                  : undefined;
+                const href = item.href ?? (product && !product.placeholder ? `/products/${product.slug}` : undefined);
+
+                return href
+                  ? <Link key={item.label} href={href}>{item.label}</Link>
+                  : <span className="footer-product-unavailable" key={item.label}>{item.label}</span>;
+              })}
+            </nav>
+          ))}
+        </div>
 
         <section className="footer-contact" aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title">Contact Us</h2>
           <ul>
             <li>
               <Phone size={17} aria-hidden="true" />
-              <span><span className="footer-info-label">Phone</span><span className="footer-placeholder">[+91 73533 96699]</span></span>
+              <span><span className="footer-info-label">Phone</span><span className="footer-contact-value">+91 73533 86699</span></span>
             </li>
             <li>
               <Mail size={17} aria-hidden="true" />
-              <span><span className="footer-info-label">Email</span><span className="footer-placeholder">ruthvik@ruvexon.com</span></span>
-            </li>
-            <li>
-              <Building2 size={17} aria-hidden="true" />
-              <span><span className="footer-info-label">Office</span><span className="footer-placeholder">[Office address to be confirmed]</span></span>
+              <span><span className="footer-info-label">Email</span><span className="footer-contact-value">ruthvik@ruvexon.com</span></span>
             </li>
           </ul>
           <Link className="footer-contact-link" href="/contact#enquiry-form">Open contact form <ArrowRight size={14} aria-hidden="true" /></Link>
@@ -125,8 +167,8 @@ export default function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} RUVEXON. All rights reserved.</span>
         <div className="footer-legal" aria-label="Legal pages">
-          <span className="footer-legal-placeholder" aria-label="Privacy Policy page not yet available">Privacy Policy <small>Coming soon</small></span>
-          <span className="footer-legal-placeholder" aria-label="Terms and Conditions page not yet available">Terms &amp; Conditions <small>Coming soon</small></span>
+          <span className="footer-legal-item">Privacy Policy</span>
+          <span className="footer-legal-item">Terms &amp; Conditions</span>
         </div>
       </div>
     </footer>

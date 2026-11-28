@@ -35,7 +35,8 @@ export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: { 
 }
 
 export function SolutionCard({ solution, displayName }: { solution: Solution; displayName?: string }) {
-  return <Link href={`/solutions/${solution.slug}`} className="solution-card rainbow-card">
+  const href = solution.slug === "smart-agriculture" ? "/smart-agriculture" : `/solutions/${solution.slug}`;
+  return <Link href={href} className="solution-card rainbow-card">
     <CardPointerGlow />
     <div className="card-icon"><Icon name={solution.icon} /></div><span className="card-index">0{(solution.slug.length % 8) + 1}</span>
     <h3>{displayName || solution.name}</h3><p>{solution.description}</p><span className="card-link">Explore solution <ArrowRight size={15} /></span>
@@ -50,9 +51,9 @@ export function PlatformCard({ platform }: { platform: Platform }) {
   </Link>;
 }
 
-export function ProductCard({ product, index, href, actionLabel }: { product: { name: string; category: string; description: string; icon: string }; index: number; href?: string; actionLabel?: string }) {
-  const productHref = href ?? (product.name.includes("Robotics") ? "/platforms/simlabs" : "/contact#enquiry-form");
-  const productAction = actionLabel ?? (product.name.includes("Robotics") ? "View platforms" : "Discuss a product");
+export function ProductCard({ product, index, href, actionLabel }: { product: { slug?: string; name: string; category: string; description: string; icon: string }; index: number; href?: string; actionLabel?: string }) {
+  const productHref = href ?? (product.slug ? `/products/${product.slug}` : "/contact#enquiry-form");
+  const productAction = actionLabel ?? "View product";
   return <article className="product-card rainbow-card">
     <CardPointerGlow />
     <div className={`product-visual product-visual-${index % 4}`}><div className="product-visual-grid" /><div className="product-device"><Icon name={product.icon} size={39} /></div><span className="product-orbit" /><span className="product-dot" /></div>

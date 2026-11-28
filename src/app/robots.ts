@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const origin = process.env.NEXT_PUBLIC_SITE_URL;
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com";
   return {
     rules: { userAgent: "*", allow: "/" },
-    ...(origin ? { sitemap: new URL("/sitemap.xml", origin).toString() } : {}),
+    sitemap: new URL("/sitemap.xml", origin).toString(),
   };
 }

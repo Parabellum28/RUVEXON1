@@ -52,7 +52,7 @@ const serviceEntries = [
   return {
     ...entry,
     description: solution.description,
-    href: `/solutions/${solution.slug}`,
+    href: solution.slug === "smart-agriculture" ? "/smart-agriculture" : `/solutions/${solution.slug}`,
   };
 });
 

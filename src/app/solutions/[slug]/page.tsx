@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { solutions } from "@/data/catalog";
+import { AiIndustryDetail } from "@/components/sections/AiIndustry";
 import { CapabilityCards, FAQSection, FeatureList, PageHero, SectionHeading } from "@/components/sections/Sections";
+import { getAiIndustryPage } from "@/data/ai-industry";
+import { SmartAgricultureLanding } from "@/components/sections/SmartAgriculture";
+import { smartAgricultureHub } from "@/data/smart-agriculture";
 
 export function generateStaticParams() {
   return solutions.map(({ slug }) => ({ slug }));
@@ -11,6 +15,40 @@ type SlugParams = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: SlugParams): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "smart-agriculture") {
+    const canonical = new URL(smartAgricultureHub.href, process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString();
+    return {
+      title: smartAgricultureHub.metaTitle,
+      description: smartAgricultureHub.metaDescription,
+      alternates: { canonical },
+      openGraph: {
+        title: `${smartAgricultureHub.metaTitle} | RUVEXON`,
+        description: smartAgricultureHub.metaDescription,
+        url: canonical,
+        siteName: "RUVEXON",
+        type: "website",
+        images: [{ url: smartAgricultureHub.heroImage, alt: smartAgricultureHub.heroAlt }],
+      },
+    };
+  }
+  const aiIndustryPage = slug === "industry-4-0" ? getAiIndustryPage(slug) : undefined;
+  if (aiIndustryPage) {
+    const canonical = new URL(aiIndustryPage.href, process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString();
+    return {
+      title: aiIndustryPage.metaTitle,
+      description: aiIndustryPage.metaDescription,
+      alternates: { canonical },
+      openGraph: {
+        title: `${aiIndustryPage.metaTitle} | RUVEXON`,
+        description: aiIndustryPage.metaDescription,
+        url: canonical,
+        siteName: "RUVEXON",
+        type: "website",
+        images: [{ url: aiIndustryPage.heroImage, alt: aiIndustryPage.heroAlt }],
+      },
+    };
+  }
+
   const solution = solutions.find((item) => item.slug === slug);
   if (!solution) return { title: "Solution not found" };
   return { title: `${solution.name} — Solutions`, description: solution.description };
@@ -20,6 +58,11 @@ export default async function SolutionDetailPage({ params }: SlugParams) {
   const { slug } = await params;
   const solution = solutions.find((item) => item.slug === slug);
   if (!solution) notFound();
+
+  if (slug === "smart-agriculture") return <SmartAgricultureLanding />;
+
+  const aiIndustryPage = slug === "industry-4-0" ? getAiIndustryPage(slug) : undefined;
+  if (aiIndustryPage) return <AiIndustryDetail page={aiIndustryPage} />;
 
   return <main>
     <PageHero eyebrow={solution.eyebrow} title={solution.title} description={solution.description} breadcrumbs={[{ label: "Solutions", href: "/solutions" }, { label: solution.name }]} badge="0S" />
