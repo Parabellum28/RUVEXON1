@@ -51,6 +51,8 @@ export default function Header() {
                 link.menu === "products" ? [
                   { label: "IoT Products", href: "/iot-products" },
                   { label: "Smart Agriculture & Precision Farming", href: "/smart-agriculture" },
+                  { label: "Precision Agriculture Drones", href: "/products/precision-agriculture-drones" },
+                  { label: "Industrial Drones", href: "/products/industrial-drones" },
                   { label: "All product concepts", href: "/products" },
                 ] : [];
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`) ||

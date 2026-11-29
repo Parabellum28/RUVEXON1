@@ -8,6 +8,8 @@ import { IoTProductDetail } from "@/components/sections/IoTProducts";
 import { SmartAgricultureProductDetail } from "@/components/sections/SmartAgriculture";
 import { getSmartAgricultureProduct, smartAgricultureHub } from "@/data/smart-agriculture";
 import { getIoTProduct, iotHub } from "@/data/iot-products";
+import { droneProducts, getDroneProduct } from "@/data/drones";
+import DroneProductDetail from "@/components/sections/DroneProductDetail";
 
 const legacyProductRedirects: Record<string, string> = {
   "industrial-iot-gateway": "/products/industrial-iiot-edge-gateway",
@@ -19,6 +21,7 @@ const legacyProductRedirects: Record<string, string> = {
 export function generateStaticParams() {
   return [
     ...products.map(({ slug }) => ({ slug })),
+    ...droneProducts.map(({ slug }) => ({ slug })),
     ...Object.keys(legacyProductRedirects).map((slug) => ({ slug })),
   ];
 }
@@ -67,6 +70,16 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
       },
     };
   }
+  const droneProduct = getDroneProduct(slug);
+  if (droneProduct) {
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com";
+    const canonical = new URL(`/products/${droneProduct.slug}`, baseUrl).toString();
+    return {
+      title: `${droneProduct.name} | RUVEXON Drone Systems`,
+      description: droneProduct.description,
+      alternates: { canonical },
+    };
+  }
   const product = products.find((item) => item.slug === slug);
   if (!product) return { title: "Product not found" };
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com";
@@ -86,6 +99,8 @@ export default async function ProductDetailPage({ params }: SlugParams) {
   if (iotProduct) return <IoTProductDetail product={iotProduct} />;
   const agricultureProduct = getSmartAgricultureProduct(slug);
   if (agricultureProduct) return <SmartAgricultureProductDetail product={agricultureProduct} />;
+  const droneProduct = getDroneProduct(slug);
+  if (droneProduct) return <DroneProductDetail product={droneProduct} />;
 
   const product = products.find((item) => item.slug === slug);
   if (!product) notFound();

@@ -368,6 +368,89 @@ button { color: inherit; }
 .contact-form-wrap { padding: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fbfcfe; }.contact-form h2, .form-success h2 { margin: 8px 0; color: var(--navy); font-size: 25px; font-weight: 640; letter-spacing: -.04em; }.contact-form > p, .form-success > p { margin: 0 0 22px; color: var(--muted); font-size: 10px; line-height: 1.7; }.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }.form-grid label { display: grid; gap: 6px; color: #506078; font-size: 9px; font-weight: 650; }.form-grid input, .form-grid select, .form-grid textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #dce4ee; border-radius: 4px; outline: none; background: white; color: #30425a; font-size: 10px; transition: border-color .18s, box-shadow .18s; }.form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border-color: #8cafea; box-shadow: 0 0 0 3px #246bfd14; }.form-grid textarea { resize: vertical; }.form-grid .form-full { grid-column: 1 / -1; }.contact-form > .button { margin-top: 18px; }.form-disclaimer { display: block; margin-top: 13px; color: #8c99a9; font-size: 8px; line-height: 1.6; }.form-success { min-height: 380px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }.success-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: #e7f7f3; color: #159e8c; }.form-error { color: #bd3838; font-size: 9px; }
 .contact-consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; color: #52627a; font-size: 9px; line-height: 1.6; }.contact-consent input { flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--blue); }.contact-form .form-error { margin: 12px 0 0; }.contact-form > .button:disabled { opacity: .65; cursor: wait; }.contact-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
+/* Drone systems */
+.drone-section { background: #fff; }
+.drone-category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }
+.drone-category-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid #e0e7f0; border-radius: 6px; background: #fff; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+.drone-category-card:hover { transform: translateY(-4px); border-color: #b8ccef; box-shadow: 0 16px 34px rgba(24, 47, 75, .10); }
+.drone-category-media { position: relative; height: 280px; overflow: hidden; background: var(--navy); }
+.drone-category-image { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+.drone-card-precision-agriculture .drone-category-image { object-position: center 35%; }
+.drone-card-industrial .drone-category-image { object-position: center 45%; }
+.drone-category-card:hover .drone-category-image { transform: scale(1.04); }
+.drone-category-eyebrow { position: absolute; top: 18px; left: 20px; padding: 6px 11px; border: 1px solid #ffffff2e; border-radius: 4px; background: #101b2db8; color: #cfe0ff; font-size: 8px; font-weight: 750; letter-spacing: .12em; backdrop-filter: blur(6px); }
+.drone-category-body { display: flex; flex: 1; flex-direction: column; padding: 26px 28px 28px; }
+.drone-category-body h3 { margin: 0 0 8px; color: var(--navy); font-size: 21px; font-weight: 640; letter-spacing: -.03em; }
+.drone-category-body > p { margin: 0 0 16px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.drone-category-points { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.drone-category-points li { display: flex; align-items: center; gap: 9px; color: #41526b; font-size: 10px; font-weight: 600; }
+.drone-category-points svg { flex: 0 0 auto; color: var(--blue); }
+.drone-category-body .card-link { margin-top: auto; }
+.drone-category-cta { background: var(--navy); }
+.drone-category-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.drone-category-cta-inner h2 { margin: 10px 0 6px; color: #fff; font-size: 30px; letter-spacing: -.04em; }
+.drone-category-cta-inner p { margin: 0; color: #b4c3d4; font-size: 11px; }
+.drone-category-cta-inner .button { flex: 0 0 auto; }
+@media (max-width: 850px) {
+  .drone-category-grid { grid-template-columns: 1fr; }
+  .drone-category-media { height: 240px; }
+}
+@media (max-width: 560px) {
+  .drone-category-body { padding: 20px 22px 24px; }
+  .drone-category-cta-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* Drone product catalogue */
+.drone-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 35px; }
+.drone-product-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.drone-product-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid #e0e7f0; border-radius: 6px; background: #fff; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+.drone-product-card:hover { transform: translateY(-4px); border-color: #b8ccef; box-shadow: 0 16px 34px rgba(24, 47, 75, .10); }
+.drone-product-media { position: relative; display: block; height: 210px; overflow: hidden; background: var(--navy); }
+.drone-product-image, .drone-product-image-slot { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.drone-product-image { transition: transform .5s ease; }
+.drone-product-card:hover .drone-product-image { transform: scale(1.04); }
+.drone-product-image-slot { background: linear-gradient(160deg, #16233a, #0d1626); }
+.drone-product-tag { position: absolute; top: 14px; left: 14px; max-width: calc(100% - 28px); padding: 5px 10px; border: 1px solid #ffffff2e; border-radius: 4px; background: #101b2db8; color: #cfe0ff; font-size: 8px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(6px); }
+.drone-product-body { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 22px; }
+.drone-product-body h3 { margin: 0 0 7px; color: var(--navy); font-size: 17px; font-weight: 640; letter-spacing: -.03em; }
+.drone-product-body > p { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.drone-product-apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.drone-product-apps li { padding: 4px 9px; border: 1px solid #dfe7f2; border-radius: 999px; background: #f6f9fd; color: #4d5f78; font-size: 8px; font-weight: 650; letter-spacing: .04em; }
+.drone-product-actions { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 4px; }
+.drone-product-view { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.drone-product-view:hover { text-decoration: underline; }
+.drone-product-enquire { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 7px 13px; border: 1px solid #d5e0f0; border-radius: 4px; color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: .05em; text-decoration: none; transition: background .18s, border-color .18s, color .18s; }
+.drone-product-enquire:hover { border-color: var(--blue); background: #eff5ff; color: var(--blue); }
+
+/* Drone product detail */
+.drone-product-hero { background: var(--navy); color: #fff; }
+.drone-product-hero-inner { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 48px; padding: 64px 0; }
+.drone-product-hero-media { position: relative; height: 340px; overflow: hidden; border-radius: 6px; background: #0d1626; }
+.drone-product-hero-image, .drone-product-hero-image-slot { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.drone-product-hero-image-slot { background: linear-gradient(160deg, #16233a, #0d1626); }
+.drone-product-hero-copy .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; color: #8fa3bd; font-size: 9px; }
+.drone-product-hero-copy .breadcrumbs a { color: #b9c9dd; text-decoration: none; }
+.drone-product-hero-copy .breadcrumbs a:hover { color: #fff; }
+.drone-product-hero-copy h1 { margin: 10px 0 14px; color: #fff; font-size: clamp(30px, 4vw, 46px); font-weight: 640; letter-spacing: -.05em; line-height: 1.05; }
+.drone-product-hero-desc { max-width: 520px; margin: 0 0 22px; color: #b4c3d4; font-size: 12px; line-height: 1.8; }
+.drone-product-badge { display: inline-block; padding: 6px 12px; border: 1px solid #ffffff2e; border-radius: 4px; background: #ffffff10; color: #cfe0ff; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+.drone-spec-section { background: #fff; }
+.drone-spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--line); }
+.drone-spec-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 20px; background: #fff; }
+.drone-spec-row span { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; }
+.drone-spec-row b { color: #8a99ad; font-size: 10px; font-weight: 600; font-style: italic; }
+@media (max-width: 1000px) {
+  .drone-product-grid, .drone-product-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .drone-product-hero-inner { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; }
+  .drone-product-hero-media { height: 260px; }
+}
+@media (max-width: 620px) {
+  .drone-product-grid, .drone-product-grid-3 { grid-template-columns: 1fr; }
+  .drone-spec-grid { grid-template-columns: 1fr; }
+}
+
 /* Custom robot cursor */
 .robot-cursor {
   position: fixed;
