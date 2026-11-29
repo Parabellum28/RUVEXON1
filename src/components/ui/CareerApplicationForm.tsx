@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, FileText, Paperclip, Trash2 } from "lucide-react";
 import { careerPrograms } from "@/data/careers";
 
-const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const MAX_RESUME_BYTES = 4 * 1024 * 1024;
 const allowedMimeTypes: Record<string, string[]> = {
   pdf: ["application/pdf", "application/octet-stream"],
   doc: ["application/msword", "application/x-ole-storage", "application/octet-stream"],
@@ -67,7 +67,7 @@ export default function CareerApplicationForm({ initialProgramSlug }: { initialP
     }
     if (file.size === 0 || file.size > MAX_RESUME_BYTES) {
       setResume(null);
-      setFileError(file.size === 0 ? "The selected file is empty." : "Resume files must be 5 MB or smaller.");
+      setFileError(file.size === 0 ? "The selected file is empty." : "Resume files must be 4 MB or smaller.");
       event.currentTarget.value = "";
       return;
     }
@@ -162,7 +162,7 @@ export default function CareerApplicationForm({ initialProgramSlug }: { initialP
         </label>
         <div className="career-resume-field">
           <span className="career-field-label" id="career-resume-label">Upload Resume <span aria-hidden="true">*</span></span>
-          <p id="career-resume-help">PDF, DOC or DOCX · Maximum 5 MB</p>
+          <p id="career-resume-help">PDF, DOC or DOCX · Maximum 4 MB</p>
           <div className="career-file-picker">
             <input
               ref={fileInputRef}

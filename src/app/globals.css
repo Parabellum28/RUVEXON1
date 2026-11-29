@@ -400,8 +400,15 @@ button { color: inherit; }
   .drone-category-cta-inner { flex-direction: column; align-items: flex-start; }
 }
 
+/* Error pages (404 / 500) */
+.not-found-page { min-height: 60vh; display: flex; align-items: center; background: var(--arctic-white); }
+.not-found-inner { max-width: 640px; padding: 80px 0; }
+.not-found-inner h1 { margin: 14px 0 18px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; color: var(--navy); }
+.not-found-inner p { max-width: 52ch; margin: 0 0 30px; color: var(--ink-soft, #4a5a70); font-size: 1.05rem; line-height: 1.7; }
+.not-found-actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+
 /* Drone product catalogue */
-.drone-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 35px; }
+.drone-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 1180px; margin: 35px auto 0; }
 .drone-product-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .drone-product-card { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid #e0e7f0; border-radius: 6px; background: #fff; transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
 .drone-product-card:hover { transform: translateY(-4px); border-color: #b8ccef; box-shadow: 0 16px 34px rgba(24, 47, 75, .10); }

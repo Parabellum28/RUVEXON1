@@ -13,6 +13,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com"),
   title: {
     default: "RUVEXON | Engineering Intelligence. Powering Autonomy.",
     template: "%s | RUVEXON",

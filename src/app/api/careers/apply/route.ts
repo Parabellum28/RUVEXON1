@@ -8,7 +8,9 @@ import { getCareerProgram } from "@/data/careers";
 
 export const runtime = "nodejs";
 
-const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+// Vercel serverless functions reject request bodies above ~4.5 MB.
+// Keep the resume cap at 4 MB so multipart overhead stays under that limit.
+const MAX_RESUME_BYTES = 4 * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_RESUME_BYTES + 64 * 1024;
 const MAX_DOCX_UNCOMPRESSED_BYTES = 20 * 1024 * 1024;
 const RESUME_TYPES: Record<string, string[]> = {
@@ -167,7 +169,7 @@ export async function POST(request: Request) {
 
   const contentLength = Number(request.headers.get("content-length"));
   if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
-    return NextResponse.json({ error: "The application is too large. Resume files must be 5 MB or smaller." }, { status: 413 });
+    return NextResponse.json({ error: "The application is too large. Resume files must be 4 MB or smaller." }, { status: 413 });
   }
 
   const reader = request.body?.getReader();
@@ -183,7 +185,7 @@ export async function POST(request: Request) {
     totalBytes += value.byteLength;
     if (totalBytes > MAX_REQUEST_BYTES) {
       await reader.cancel();
-      return NextResponse.json({ error: "The application is too large. Resume files must be 5 MB or smaller." }, { status: 413 });
+      return NextResponse.json({ error: "The application is too large. Resume files must be 4 MB or smaller." }, { status: 413 });
     }
     chunks.push(value);
   }
@@ -224,7 +226,7 @@ export async function POST(request: Request) {
   const resume = resumeEntries[0];
   if (!(resume instanceof File) || resume.size === 0 || resume.size > MAX_RESUME_BYTES) {
     return NextResponse.json(
-      { error: "Upload a non-empty PDF, DOC or DOCX resume no larger than 5 MB." },
+      { error: "Upload a non-empty PDF, DOC or DOCX resume no larger than 4 MB." },
       { status: resume instanceof File && resume.size > MAX_RESUME_BYTES ? 413 : 400 },
     );
   }

@@ -46,6 +46,8 @@ export default function Home() {
       </div>
     </section>
 
+    <DroneSystems />
+
     <section className="section leadership-section" aria-labelledby="leadership-heading">
       <div className="container">
         <div className="leadership-heading">
@@ -67,8 +69,6 @@ export default function Home() {
         <p className="illustrative-note">These are illustrative product concepts. No specifications, pricing or performance figures are implied.</p>
       </div>
     </section>
-
-    <DroneSystems />
 
   </main>;
 }

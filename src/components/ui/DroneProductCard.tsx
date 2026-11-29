@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { DroneProduct } from "@/data/drones";
 import DroneProductImage from "@/components/ui/DroneProductImage";
+import CardPointerGlow from "@/components/ui/CardPointerGlow";
 
 export default function DroneProductCard({ product }: { product: DroneProduct }) {
   return (
     <article className="drone-product-card rainbow-card">
+      <CardPointerGlow />
       <Link href={`/products/${product.slug}`} className="drone-product-media" aria-label={`View ${product.name}`}>
         <DroneProductImage src={product.image} alt={product.imageAlt} />
         <span className="drone-product-tag">{product.tagline}</span>
