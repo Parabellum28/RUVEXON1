@@ -66,9 +66,9 @@ const groups: { title: string; href?: string; links: FooterLink[] }[] = [
 ];
 
 const socialProfiles = [
-  { label: "Instagram", type: "instagram" },
-  { label: "Facebook", type: "facebook" },
-  { label: "LinkedIn", type: "linkedin" },
+  { label: "Instagram", type: "instagram", href: "https://www.instagram.com/ruvexon.llp" },
+  { label: "Facebook", type: "facebook", href: "https://www.facebook.com/share/1CnnqmMKGc/" },
+  { label: "LinkedIn", type: "linkedin", href: "https://www.linkedin.com/company/ruvexonllp/home/" },
 ] as const;
 
 function SocialGlyph({ type }: { type: (typeof socialProfiles)[number]["type"] }) {
@@ -92,10 +92,18 @@ export default function Footer() {
           <p className="footer-tagline">Engineering Intelligence. Powering Autonomy.</p>
           <p className="footer-description">Engineering intelligence for connected, autonomous and more responsive systems.</p>
           <div className="footer-socials" role="group" aria-label="Social profiles">
-            {socialProfiles.map(({ label, type }) => (
-              <span className="footer-social-icon" key={label} role="img" aria-label={label} title={label}>
+            {socialProfiles.map(({ label, type, href }) => (
+              <a
+                aria-label={label}
+                className="footer-social-icon"
+                href={href}
+                key={label}
+                rel="noopener noreferrer"
+                target="_blank"
+                title={label}
+              >
                 <SocialGlyph type={type} />
-              </span>
+              </a>
             ))}
           </div>
           <div className="footer-location">

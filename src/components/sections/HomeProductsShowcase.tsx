@@ -15,7 +15,6 @@ type HomeProductsShowcaseProps = {
 export default function HomeProductsShowcase({ products, description }: HomeProductsShowcaseProps) {
   const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean | null>(null);
@@ -44,8 +43,7 @@ export default function HomeProductsShowcase({ products, description }: HomeProd
 
       const pinElement = pinRef.current;
       const stageElement = stageRef.current;
-      const progressElement = progressRef.current;
-      if (disposed || !pinElement || !stageElement || !progressElement) return;
+      if (disposed || !pinElement || !stageElement) return;
 
       gsap.registerPlugin(ScrollTrigger);
       const context = gsap.context(() => {
@@ -54,7 +52,6 @@ export default function HomeProductsShowcase({ products, description }: HomeProd
 
         gsap.set(slides, { autoAlpha: 0, y: 18 });
         gsap.set(slides[0], { autoAlpha: 1, y: 0 });
-        gsap.set(progressElement, { scaleX: 0, transformOrigin: "left center" });
 
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -102,11 +99,6 @@ export default function HomeProductsShowcase({ products, description }: HomeProd
             }, transitionAt);
         });
 
-        timeline.to(progressElement, {
-          scaleX: 1,
-          duration: products.length,
-          ease: "none",
-        }, 0);
       }, pinElement);
 
       revertContext = () => context.revert();
@@ -173,22 +165,6 @@ export default function HomeProductsShowcase({ products, description }: HomeProd
         <div className="home-products-counter" aria-live="polite" aria-atomic="true">
           <span>{String(activeIndex + 1).padStart(2, "0")}</span>
           <span className="home-products-total"> / {totalLabel}</span>
-        </div>
-        <div
-          aria-label="Product sequence progress"
-          aria-valuemax={products.length}
-          aria-valuemin={1}
-          aria-valuenow={activeIndex + 1}
-          className="home-products-progress-track"
-          role="progressbar"
-        >
-          <span
-            className="home-products-progress-fill"
-            ref={progressRef}
-            style={prefersReducedMotion
-              ? { transform: `scaleX(${(activeIndex + 1) / products.length})` }
-              : undefined}
-          />
         </div>
         {prefersReducedMotion ? (
           <div className="home-products-controls">

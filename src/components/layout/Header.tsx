@@ -33,7 +33,7 @@ export default function Header() {
     <header className="site-header" id="top">
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="RUVEXON home" onClick={closeMenus}>
-          <Image src="/images/ruvexon-logo.svg" alt="" width={2310} height={680} className="brand-logo" priority />
+          <Image src="/images/ruvexon-logo-white.svg" alt="" width={2310} height={680} className="brand-logo" priority />
         </Link>
         <button className="mobile-menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={21} /> : <Menu size={21} />}

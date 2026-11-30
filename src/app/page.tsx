@@ -6,6 +6,7 @@ import HomeHeroCarousel from "@/components/sections/HomeHeroCarousel";
 import HomeProductsShowcase from "@/components/sections/HomeProductsShowcase";
 import HomeServicesCarousel from "@/components/sections/HomeServicesCarousel";
 import DroneSystems from "@/components/sections/DroneSystems";
+import VideoShowcase from "@/components/sections/VideoShowcase";
 import { Reveal } from "@/components/ui/Reveal";
 
 const featuredProductNames = new Set([
@@ -69,6 +70,8 @@ export default function Home() {
         <p className="illustrative-note">These are illustrative product concepts. No specifications, pricing or performance figures are implied.</p>
       </div>
     </section>
+
+    <VideoShowcase />
 
   </main>;
 }
