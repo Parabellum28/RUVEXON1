@@ -5,6 +5,7 @@ import ContactForm from "@/components/ui/ContactForm";
 export const metadata: Metadata = {
   title: "Contact | Start a Conversation",
   description: "Start a conversation with RUVEXON about robotics, industrial automation, Industrial IoT and intelligent engineering.",
+  alternates: { canonical: new URL("/contact", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function ContactPage() {
@@ -13,7 +14,7 @@ export default function ContactPage() {
       <div className="container contact-layout">
         <div className="contact-intro">
           <span className="eyebrow">LET&apos;S TALK THROUGH IT</span>
-          <h2>Every good system starts with a better question.</h2>
+          <h1>Every good system starts with a better question.</h1>
           <p>Share a few details about your project or challenge. The RUVEXON team will use them to follow up about your enquiry.</p>
           <div className="contact-prompt">
             <span><MessageSquareText size={20} /></span>

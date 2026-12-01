@@ -7,6 +7,7 @@ import { PageHero, SectionHeading, SolutionCard } from "@/components/sections/Se
 export const metadata: Metadata = {
   title: "Solutions",
   description: "Explore RUVEXON solutions across Industry 4.0, Industrial IoT, AI, smart agriculture, enterprise systems and water management.",
+  alternates: { canonical: new URL("/solutions", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function SolutionsPage() {

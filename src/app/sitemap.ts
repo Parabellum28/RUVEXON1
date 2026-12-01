@@ -19,5 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((product) => `/products/${product.slug}`),
   ];
 
-  return pages.map((path) => ({ url: new URL(path, origin).toString(), changeFrequency: "monthly", priority: path === "/" ? 1 : 0.7 }));
+  const uniquePaths = [...new Set(pages)];
+
+  return uniquePaths.map((path) => ({ url: new URL(path, origin).toString(), changeFrequency: "monthly", priority: path === "/" ? 1 : 0.7 }));
 }

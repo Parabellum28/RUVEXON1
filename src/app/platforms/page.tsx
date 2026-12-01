@@ -5,6 +5,7 @@ import { PageHero, PlatformCard, SectionHeading } from "@/components/sections/Se
 export const metadata: Metadata = {
   title: "Robotics Platforms",
   description: "Explore SIMLABS, ARC and NEXUS—RUVEXON's robotics platform concepts for simulation, control and connectivity.",
+  alternates: { canonical: new URL("/platforms", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function PlatformsPage() {

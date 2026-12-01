@@ -8,6 +8,7 @@ import type { Platform, Solution } from "@/data/catalog";
 import Accordion from "@/components/ui/Accordion";
 import CardPointerGlow from "@/components/ui/CardPointerGlow";
 import ProductCardImage from "@/components/ui/ProductCardImage";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { faqs, solutionFaqs } from "@/data/catalog";
 
 const icons: Record<string, LucideIcon> = {
@@ -32,7 +33,9 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
 }
 
 export function PageHero({ eyebrow, title, description, breadcrumbs, badge }: { eyebrow: string; title: string; description: string; breadcrumbs: { label: string; href?: string }[]; badge?: string }) {
-  return <section className="page-hero"><div className="container"><Breadcrumbs items={breadcrumbs} /><div className="page-hero-content"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><Link className="button button-primary" href="/contact#enquiry-form">Talk to our team <ArrowRight size={16} /></Link></div><div className="page-hero-aside" aria-hidden="true"><div className="hero-aside-orbit orbit-one" /><div className="hero-aside-orbit orbit-two" /><span className="hero-aside-cross">+</span><span className="aside-index">R / {badge || "01"}</span><span className="aside-caption">ENGINEERING<br />IN MOTION</span><div className="aside-square"><Icon name="cpu" size={34} /></div></div></div></div></section>;
+  const current = breadcrumbs[breadcrumbs.length - 1];
+  const ancestors = breadcrumbs.slice(0, -1).map((item) => ({ name: item.label, href: item.href }));
+  return <section className="page-hero"><div className="container"><BreadcrumbJsonLd name={current?.label ?? title} href={current?.href} breadcrumbs={ancestors} /><Breadcrumbs items={breadcrumbs} /><div className="page-hero-content"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p><Link className="button button-primary" href="/contact#enquiry-form">Talk to our team <ArrowRight size={16} /></Link></div><div className="page-hero-aside" aria-hidden="true"><div className="hero-aside-orbit orbit-one" /><div className="hero-aside-orbit orbit-two" /><span className="hero-aside-cross">+</span><span className="aside-index">R / {badge || "01"}</span><span className="aside-caption">ENGINEERING<br />IN MOTION</span><div className="aside-square"><Icon name="cpu" size={34} /></div></div></div></div></section>;
 }
 
 export function SolutionCard({ solution, displayName }: { solution: Solution; displayName?: string }) {
@@ -79,8 +82,22 @@ export function ProductCard({ product, index, href, actionLabel, image }: { prod
   </article>;
 }
 
+function FaqJsonLd({ items }: { items: { question: string; answer: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
 export function FAQSection({ all = false }: { all?: boolean }) {
-  return <section className="section faq-section"><div className="container faq-layout"><SectionHeading eyebrow="GOOD TO KNOW" title="Questions, meet answers." description="A few helpful details about how we work and what you see across this site." /><Accordion items={all ? faqs : solutionFaqs} /></div></section>;
+  const items = all ? faqs : solutionFaqs;
+  return <section className="section faq-section"><div className="container faq-layout"><SectionHeading eyebrow="GOOD TO KNOW" title="Questions, meet answers." description="A few helpful details about how we work and what you see across this site." /><Accordion items={items} /><FaqJsonLd items={items} /></div></section>;
 }
 
 export function FeatureList({ items }: { items: string[] }) {

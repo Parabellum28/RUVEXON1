@@ -6,6 +6,7 @@ import CardPointerGlow from "@/components/ui/CardPointerGlow";
 export const metadata: Metadata = {
   title: "Case Studies & Scenarios",
   description: "Illustrative engineering scenarios showing the kinds of questions RUVEXON can help teams explore. No customer projects or outcomes are claimed.",
+  alternates: { canonical: new URL("/case-studies", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 const scenarios = [

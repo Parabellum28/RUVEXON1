@@ -7,6 +7,7 @@ import { engineeringServices, engineeringServicesDescription } from "@/data/cata
 export const metadata: Metadata = {
   title: "Engineering Services",
   description: "Simulation, ROS 2 development, architecture and systems integration for robotics and intelligent engineering.",
+  alternates: { canonical: new URL("/engineering-services", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function EngineeringServicesPage() {

@@ -7,6 +7,7 @@ import CardPointerGlow from "@/components/ui/CardPointerGlow";
 export const metadata: Metadata = {
   title: "About | Intelligent Engineering",
   description: "Learn about RUVEXON's focus on intelligent engineering, robotics, industrial automation and connected systems.",
+  alternates: { canonical: new URL("/about", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function AboutPage() {

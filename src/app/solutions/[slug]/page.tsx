@@ -51,7 +51,11 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
 
   const solution = solutions.find((item) => item.slug === slug);
   if (!solution) return { title: "Solution not found" };
-  return { title: `${solution.name} — Solutions`, description: solution.description };
+  return {
+    title: `${solution.name} — Solutions`,
+    description: solution.description,
+    alternates: { canonical: new URL(`/solutions/${solution.slug}`, process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
+  };
 }
 
 export default async function SolutionDetailPage({ params }: SlugParams) {

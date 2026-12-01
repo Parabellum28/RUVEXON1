@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Award, Boxes, Cpu } from "lucide-react";
 import { platforms, products, productsDescription } from "@/data/catalog";
@@ -19,6 +20,12 @@ const featuredProductNames = new Set([
   "Digital water meter",
   "Robotics software platforms",
 ]);
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: new URL("/", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString(),
+  },
+};
 export default function Home() {
   const featuredProducts = products.filter((product) => featuredProductNames.has(product.name));
 

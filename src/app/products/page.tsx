@@ -6,6 +6,7 @@ import { productsDescription } from "@/data/catalog";
 export const metadata: Metadata = {
   title: "Products & Technology",
   description: productsDescription,
+  alternates: { canonical: new URL("/products", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 export default function ProductsPage() {

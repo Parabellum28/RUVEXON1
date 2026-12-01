@@ -8,6 +8,7 @@ import CardPointerGlow from "@/components/ui/CardPointerGlow";
 export const metadata: Metadata = {
   title: "Industries",
   description: "Explore the industrial and infrastructure contexts RUVEXON's intelligent engineering and automation can support.",
+  alternates: { canonical: new URL("/industries", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 const descriptions: Record<string, string> = {

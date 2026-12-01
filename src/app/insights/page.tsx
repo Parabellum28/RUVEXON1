@@ -7,6 +7,7 @@ import CardPointerGlow from "@/components/ui/CardPointerGlow";
 export const metadata: Metadata = {
   title: "Insights & Resources",
   description: "Sample editorial topics on robotics, connected operations and applied AI from RUVEXON.",
+  alternates: { canonical: new URL("/insights", process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
 };
 
 const topics = [

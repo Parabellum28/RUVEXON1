@@ -15,7 +15,11 @@ export async function generateMetadata({ params }: SlugParams): Promise<Metadata
   const { slug } = await params;
   const platform = platforms.find((item) => item.slug === slug);
   if (!platform) return { title: "Platform not found" };
-  return { title: `${platform.name} — ${platform.verb}`, description: platform.description };
+  return {
+    title: `${platform.name} — ${platform.verb}`,
+    description: platform.description,
+    alternates: { canonical: new URL(`/platforms/${platform.slug}`, process.env.NEXT_PUBLIC_SITE_URL || "https://ruvexon.com").toString() },
+  };
 }
 
 export default async function PlatformPage({ params }: SlugParams) {
