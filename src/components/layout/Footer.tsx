@@ -87,7 +87,7 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link href="/" className="brand brand-footer" aria-label="RUVEXON home">
-            <Image src="/images/ruvexon-footer-logo.svg" alt="" width={1586} height={493} className="brand-logo" />
+            <Image src="/images/ruvexon-logo-white.svg" alt="" width={2310} height={680} className="brand-logo" />
           </Link>
           <p className="footer-tagline">Engineering Intelligence. Powering Autonomy.</p>
           <p className="footer-description">Engineering intelligence for connected, autonomous and more responsive systems.</p>

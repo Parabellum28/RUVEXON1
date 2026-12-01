@@ -33,7 +33,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | Variable | Required | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Yes (prod) | Canonical domain used by `metadataBase`, sitemap, robots.txt, canonical URLs and JSON-LD. Defaults to `https://ruvexon.com`. |
-| `SMTP_HOST` | Yes (forms) | SMTP server host (e.g. `smtp.gmail.com`) |
+| `SMTP_HOST` | Yes (forms) | SMTP server host (e.g. `smtp.zoho.com`) |
 | `SMTP_PORT` | Yes (forms) | `465` (implicit TLS) or `587` |
 | `SMTP_USER` | Yes (forms) | SMTP username / sender address |
 | `SMTP_PASS` | Yes (forms) | SMTP password or app password |
