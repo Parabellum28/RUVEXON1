@@ -16,6 +16,8 @@ const legacyProductRedirects: Record<string, string> = {
   "industrial-vibration-sensor": "/products/industrial-vibration-temperature-sensor",
   "temperature-monitoring-sensor": "/products/industrial-vibration-temperature-sensor",
   "npk-sensor": "/products/soil-npk-sensor",
+  "precision-agriculture-drone": "/products/precision-agriculture-drones",
+  "industrial-inspection-drone": "/products/industrial-drones",
 };
 
 export function generateStaticParams() {
